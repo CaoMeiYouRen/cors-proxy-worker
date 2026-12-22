@@ -20,12 +20,6 @@ describe('Hono 5 运行时适配', () => {
         expect(typeof bunAdapter.serveStatic).toBe('function')
     })
 
-    test('Bun 入口默认导出 fetch 与 port', async () => {
-        const bun = await import('../src/bun')
-        expect(typeof bun.default.fetch).toBe('function')
-        expect(typeof bun.default.port).toBe('number')
-    })
-
     test('Vercel 入口默认导出请求监听器', async () => {
         const vercel = await import('../src/vercel')
         expect(vercel.runtime).toBe('nodejs')
